@@ -1,0 +1,11 @@
+﻿<view class="container">
+  <view class="card">
+    <view class="title">区间回补</view>
+    <view class="sub">抓取并汇总指定日期范围内内容，写入 Obsidian 数据库</view>
+    <view class="label">开始日期</view>
+    <input class="input" value="{{start}}" bindinput="onStart" placeholder="YYYY-MM-DD" />
+    <view class="label">结束日期</view>
+    <input class="input" value="{{end}}" bindinput="onEnd" placeholder="YYYY-MM-DD" />
+    <button class="btn" type="primary" bindtap="runBackfill">执行回补</button>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+﻿{
+  "pages": [
+    "pages/home/home",
+    "pages/sources/sources",
+    "pages/backfill/backfill"
+  ],
+  "window": {
+    "navigationBarTitleText": "AI News",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

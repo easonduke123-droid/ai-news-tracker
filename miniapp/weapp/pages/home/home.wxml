@@ -1,0 +1,29 @@
+﻿<view class="container">
+  <view class="card">
+    <view class="title">AI News 小程序控制台</view>
+    <view class="label">后端地址</view>
+    <input class="input" value="{{baseUrl}}" bindinput="onBaseUrlInput" placeholder="http://127.0.0.1:7070" />
+    <view class="label">API Key（可选）</view>
+    <input class="input" value="{{apiKey}}" bindinput="onApiKeyInput" placeholder="MINIAPP_API_KEY" />
+    <button class="btn" type="primary" bindtap="saveConn">保存连接配置</button>
+  </view>
+
+  <view class="card">
+    <view class="title">服务状态</view>
+    <view class="small" wx:if="{{status}}">时间：{{status.time}}</view>
+    <view class="small" wx:if="{{status}}">活跃源：{{status.active_source_count}} / {{status.source_count}}</view>
+    <view class="small" wx:if="{{status}}">定时：每天 {{status.scheduler.hour}}:{{status.scheduler.minute}}</view>
+    <view class="small" wx:if="{{status}}">数据库：{{status.obsidian.database_file}}</view>
+    <view class="small" wx:if="{{status && status.last_error}}">最近错误：{{status.last_error}}</view>
+    <button class="btn" bindtap="refresh">刷新状态</button>
+  </view>
+
+  <view class="card">
+    <view class="title">操作</view>
+    <view class="row">
+      <button type="primary" bindtap="runNow">立即扫描</button>
+      <button bindtap="goSources">作者清单</button>
+      <button bindtap="goBackfill">区间回补</button>
+    </view>
+  </view>
+</view>

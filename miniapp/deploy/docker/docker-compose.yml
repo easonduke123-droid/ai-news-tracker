@@ -1,0 +1,21 @@
+﻿version: "3.9"
+services:
+  ai-news-miniapp:
+    build:
+      context: ../../
+      dockerfile: miniapp/deploy/docker/Dockerfile
+    container_name: ai-news-miniapp
+    restart: unless-stopped
+    environment:
+      MINIAPP_HOST: "0.0.0.0"
+      MINIAPP_PORT: "7070"
+      MINIAPP_API_KEY: "change_me"
+      OPENAI_API_KEY: "${OPENAI_API_KEY}"
+    volumes:
+      - ../../config:/app/config
+      - ../../tracker_state.db:/app/tracker_state.db
+      # 请改成你自己的 Obsidian 目录，例如:
+      # - "D:/MyObsidianVault:/data/obsidian"
+      - "${OBSIDIAN_HOST_PATH:-D:/MyObsidianVault}:/data/obsidian"
+    ports:
+      - "7070:7070"

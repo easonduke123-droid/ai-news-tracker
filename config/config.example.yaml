@@ -1,0 +1,43 @@
+﻿# 应用设置
+app:
+  scan_limit_per_author: 20
+  openai_model: "gpt-4.1-mini"
+  enable_ai_summary: true
+
+# 每天定时扫描时间
+scheduler:
+  hour: 9
+  minute: 0
+  timezone: "Asia/Shanghai"
+
+# Obsidian 输出
+obsidian:
+  # 请填写你自己的 Obsidian Vault 路径（必须手动填写）
+  # 例如: "D:/MyObsidianVault"
+  vault_path: ""
+  # 请填写日报目录（相对于 Vault 的路径，保存配置后会自动创建）
+  # 例如: "AI-News/Daily"
+  daily_folder: ""
+  # 请填写数据库文件路径（相对于 Vault 的文件路径，保存配置后会自动创建）
+  # 例如: "AI-News/AI-News-DB.md"
+  database_file: ""
+
+# 通知
+notification:
+  enabled: true
+  toast_title: "AI News Tracker"
+
+# 本地状态数据库（去重）
+storage:
+  sqlite_path: "./tracker_state.db"
+
+# 关注源清单（你可自由增删）
+# 注意：知乎需要 member_token，可从个人主页 URL 获取。
+# 例如 https://www.zhihu.com/people/<member_token>
+sources:
+  - platform: zhihu
+    author: "示例作者"
+    member_token: ""
+    profile_url: "https://www.zhihu.com/people/<your-member-token>"
+    description: "示例描述，可删除并替换为你自己的关注源"
+    active: true

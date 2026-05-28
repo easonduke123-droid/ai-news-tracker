@@ -1,0 +1,22 @@
+﻿page { background: #f6f7f9; }
+.container { padding: 24rpx; }
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+.title { font-size: 34rpx; font-weight: 700; margin-bottom: 10rpx; }
+.sub { font-size: 24rpx; color: #666; }
+.row { display: flex; gap: 12rpx; flex-wrap: wrap; }
+.btn { margin-top: 12rpx; }
+.label { font-size: 24rpx; color: #333; margin-top: 10rpx; margin-bottom: 8rpx; }
+.input, .textarea {
+  background: #f2f4f8;
+  border-radius: 10rpx;
+  padding: 16rpx;
+  font-size: 26rpx;
+}
+.textarea { min-height: 180rpx; }
+.item { border-top: 1px solid #eee; padding-top: 12rpx; margin-top: 12rpx; }
+.small { font-size: 22rpx; color: #666; }

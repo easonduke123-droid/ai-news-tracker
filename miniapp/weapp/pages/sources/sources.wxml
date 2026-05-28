@@ -1,0 +1,40 @@
+﻿<view class="container" wx:if="{{config}}">
+  <view class="card">
+    <view class="title">Obsidian 同步配置</view>
+    <view class="label">Vault 路径</view>
+    <input class="input" value="{{config.obsidian.vault_path}}" bindinput="onVaultInput" />
+    <view class="label">日报目录</view>
+    <input class="input" value="{{config.obsidian.daily_folder}}" bindinput="onDailyInput" />
+    <view class="label">数据库文件</view>
+    <input class="input" value="{{config.obsidian.database_file}}" bindinput="onDbInput" />
+    <button class="btn" type="primary" bindtap="saveConfig">保存配置</button>
+  </view>
+
+  <view class="card">
+    <view class="title">批量导入作者</view>
+    <textarea class="textarea" value="{{importText}}" bindinput="onImportInput" placeholder="支持 JSON/YAML/逐行：作者|token|描述|主页|平台|active" />
+    <view class="row">
+      <button type="primary" bindtap="importSources">导入并新增</button>
+      <button bindtap="resolveTokens">自动补全 Token</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">作者清单</view>
+    <button class="btn" bindtap="addSource">新增作者</button>
+    <view class="item" wx:for="{{config.sources}}" wx:key="index">
+      <view class="label">平台</view>
+      <input class="input" data-idx="{{index}}" data-field="platform" value="{{item.platform}}" bindinput="onSourceField" />
+      <view class="label">作者</view>
+      <input class="input" data-idx="{{index}}" data-field="author" value="{{item.author}}" bindinput="onSourceField" />
+      <view class="label">member_token</view>
+      <input class="input" data-idx="{{index}}" data-field="member_token" value="{{item.member_token}}" bindinput="onSourceField" />
+      <view class="label">主页 URL</view>
+      <input class="input" data-idx="{{index}}" data-field="profile_url" value="{{item.profile_url}}" bindinput="onSourceField" />
+      <view class="label">描述</view>
+      <input class="input" data-idx="{{index}}" data-field="description" value="{{item.description}}" bindinput="onSourceField" />
+      <switch checked="{{item.active}}" data-idx="{{index}}" bindchange="onSourceActive" />
+      <button class="btn" data-idx="{{index}}" bindtap="removeSource">删除</button>
+    </view>
+  </view>
+</view>

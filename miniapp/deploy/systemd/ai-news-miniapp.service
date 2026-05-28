@@ -1,0 +1,17 @@
+﻿[Unit]
+Description=AI News Miniapp Backend
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ai-news
+ExecStart=/usr/bin/python3 /opt/ai-news/miniapp/backend/server.py
+Restart=always
+RestartSec=3
+Environment=MINIAPP_HOST=0.0.0.0
+Environment=MINIAPP_PORT=7070
+Environment=MINIAPP_API_KEY=change_me
+Environment=OPENAI_API_KEY=change_me
+
+[Install]
+WantedBy=multi-user.target

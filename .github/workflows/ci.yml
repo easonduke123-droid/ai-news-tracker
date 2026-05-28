@@ -1,0 +1,35 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  lint-and-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile check
+        run: |
+          python -m py_compile app.py web_app.py backfill_range.py
+          python -m py_compile tracker/*.py
+
+      - name: Basic sensitive-data grep
+        run: |
+          if grep -RInE "(D:\\\\|C:\\\\Users\\\\|10-Raw Sources|dachenwiki|wxid_|OPENAI_API_KEY\s*=\s*['\"])" . --exclude-dir=.git --exclude-dir=.venv --exclude-dir=dist --exclude-dir=build --exclude-dir=release ; then
+            echo "Potential sensitive data found" && exit 1
+          fi
